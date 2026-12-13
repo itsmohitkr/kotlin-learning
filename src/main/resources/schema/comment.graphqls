@@ -1,0 +1,29 @@
+type Comment {
+    id: ID!
+    body: String!
+    postId: ID!
+    userId: ID!
+    authorName: String!
+    createdAt: String!
+    updatedAt: String!
+}
+
+input CreateCommentInput {
+    userId: ID!
+    body: String!
+}
+
+input UpdateCommentInput {
+    body: String!
+}
+
+extend type Query {
+    commentsByPost(postId: ID!): [Comment!]!
+    comment(id: ID!): Comment
+}
+
+extend type Mutation {
+    createComment(postId: ID!, input: CreateCommentInput!): Comment!
+    updateComment(id: ID!, input: UpdateCommentInput!): Comment!
+    deleteComment(id: ID!): Boolean!
+}
